@@ -5,7 +5,7 @@
 Construir y consolidar una aplicación de agente didáctico en español, basada en TypeScript + Node.js + LangChain + OpenRouter, que:
 
 - responda con claridad en lenguaje natural,
-- use herramientas simples (cálculo y hora actual) cuando aporte valor,
+- use herramientas simples (cálculo, hora actual y búsqueda de vuelos) cuando aporte valor,
 - mantenga una arquitectura entendible y extensible,
 - y preserve calidad mediante pruebas, validación de entorno y documentación.
 
@@ -31,7 +31,9 @@ Este plan traduce el brief en pasos ejecutables para que cualquier integrante de
 - Respuestas en español, claras y breves.
 - Uso de herramienta de cálculo para operaciones simples.
 - Uso de herramienta de hora actual cuando la consulta lo requiera.
+- Uso de herramientas de viaje para resolver destinos y consultar vuelos reales.
 - Manejo de solicitudes mixtas (cálculo + hora) cuando sea razonable.
+- Manejo de solicitudes de presupuesto de viaje (vuelos) comparando costo estimado frente al presupuesto del usuario.
 - Validación estricta de configuración antes de ejecutar.
 
 ### No incluye (por ahora)
@@ -99,9 +101,10 @@ Este plan traduce el brief en pasos ejecutables para que cualquier integrante de
 **Actividades:**
 
 - Revisar el comportamiento del prompt y la lógica de decisión de herramientas.
-- Validar tres grupos de solicitudes:
+- Validar cuatro grupos de solicitudes:
   - matemáticas simples,
   - hora actual,
+  - consultar vuelos con presupuestos simples,
   - combinadas.
 - Ajustar criterios de uso de herramientas para evitar invocaciones innecesarias.
 - Definir mensajes de salida consistentes para mejorar experiencia didáctica.
@@ -110,6 +113,7 @@ Este plan traduce el brief en pasos ejecutables para que cualquier integrante de
 
 - Comportamiento del agente estable en los escenarios principales.
 - Respuestas con tono y formato consistentes en español.
+- Respuestas de viaje sin invención de precios ni códigos IATA.
 
 **Criterio de salida:**
 
@@ -148,6 +152,8 @@ Este plan traduce el brief en pasos ejecutables para que cualquier integrante de
 - Asegurar pruebas para:
   - cálculo,
   - hora,
+  - resolución de destino para vuelos,
+  - búsqueda de vuelos con mocks (éxito, vacío y error),
   - ejecución del agente,
   - validaciones críticas.
 - Ejecutar validaciones de calidad (lint y pruebas) en cada cambio relevante.
@@ -200,7 +206,7 @@ Este plan traduce el brief en pasos ejecutables para que cualquier integrante de
 Se considera completado cuando:
 
 - El comportamiento del agente coincide con el propósito didáctico y responde en español con claridad.
-- Los casos prioritarios (cálculo, hora, mixtos) funcionan de forma estable.
+- Los casos prioritarios (cálculo, hora, mixtos y presupuesto de viaje) funcionan de forma estable.
 - La configuración mínima está validada y bien documentada.
 - Las pruebas y validaciones de calidad se ejecutan sin regresiones en el alcance trabajado.
 - La documentación refleja con precisión el estado real del proyecto y cómo continuar.
@@ -217,6 +223,9 @@ Se considera completado cuando:
 
 - **Riesgo:** fallas por configuración incompleta en entornos nuevos.
   - **Mitigación:** validación temprana + checklist de arranque + mensajes de error accionables.
+
+- **Riesgo:** respuestas vacías o errores del proveedor al consultar vuelos.
+  - **Mitigación:** parseo defensivo de respuestas, manejo explícito de errores y mensajes claros al usuario.
 
 - **Riesgo:** regresiones al introducir cambios funcionales.
   - **Mitigación:** cambios incrementales y ejecución obligatoria de pruebas/lint antes de cerrar.

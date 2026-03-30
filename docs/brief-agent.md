@@ -2,13 +2,13 @@
 
 ## 1. Título de la tarea
 
-Fortalecer y documentar un agente didáctico en español que responda preguntas de forma clara y pueda apoyarse en herramientas simples para calcular y consultar la hora actual.
+Fortalecer y documentar un agente didáctico en español que responda preguntas de forma clara y pueda apoyarse en herramientas para cálculo, hora actual y estimación de costos de vuelos con presupuesto.
 
 ---
 
 ## 2. Contexto
 
-Hoy el proyecto ya cuenta con una base funcional: recibe una pregunta desde consola, decide si necesita usar una herramienta y entrega una respuesta al usuario en español.
+Hoy el proyecto ya cuenta con una base funcional: recibe una pregunta desde consola, decide si necesita usar herramientas y entrega una respuesta al usuario en español.
 
 El valor principal del proyecto es educativo: mostrar de forma sencilla cómo construir un agente que razona, usa herramientas y mantiene una estructura ordenada para poder crecer sin romper lo existente.
 
@@ -17,6 +17,7 @@ El reto actual no está en “hacer que funcione”, sino en dejar una guía má
 También existen puntos a cuidar a corto plazo:
 
 - La herramienta de cálculo resuelve bien casos simples, pero su enfoque actual no es ideal para escenarios de producción.
+- La búsqueda de vuelos depende de integraciones externas (SerpAPI), por lo que pueden aparecer respuestas vacías o errores de proveedor.
 - La configuración depende de variables de entorno correctas; si faltan, la ejecución falla (lo cual es deseable, pero requiere buena documentación).
 - El proyecto está listo para crecer con nuevas herramientas, pero necesita mantener una forma de trabajo consistente para no perder claridad.
 
@@ -31,6 +32,7 @@ El objetivo de este brief es alinear al equipo en una visión compartida: manten
 - El proyecto está construido con TypeScript sobre Node.js moderno.
 - Usa LangChain para componer el agente y orquestar el uso de herramientas.
 - Se conecta a OpenRouter para acceder al modelo de lenguaje.
+- Se conecta a SerpAPI para consultar datos reales de vuelos (Google Flights / Google Travel Explore).
 - Usa validación de configuración para asegurar que el entorno esté completo antes de ejecutar.
 - Cuenta con pruebas automatizadas y validaciones de calidad para mantener estabilidad.
 
@@ -41,7 +43,7 @@ La solución está dividida en capas claras para que cada parte tenga una respon
 - Una capa de entrada recibe la pregunta del usuario.
 - Una capa de ejecución coordina el proceso de respuesta.
 - Una capa de composición arma el agente con su modelo, prompt y herramientas.
-- Una capa de capacidades concentra las herramientas del dominio (cálculo y hora).
+- Una capa de capacidades concentra las herramientas del dominio (cálculo, hora y vuelos).
 - Una capa de configuración centraliza y valida variables de entorno.
 
 Este enfoque permite:
@@ -60,12 +62,14 @@ Tipos de solicitudes contempladas hoy:
 - Preguntas que requieren operaciones matemáticas sencillas.
 - Preguntas sobre la hora actual.
 - Preguntas mixtas que combinan ambos tipos.
+- Preguntas de presupuesto de viaje que requieren estimar costo de vuelos y compararlo contra un monto dado.
 
 Resultado esperado para el usuario:
 
 - Respuesta en español.
 - Explicación breve de lo que hizo el agente.
 - Uso de herramientas solo cuando realmente aporta valor.
+- En consultas de viaje: uso de datos reales de vuelos, sin inventar precios ni códigos IATA.
 
 ---
 
@@ -76,6 +80,7 @@ Resultado esperado para el usuario:
 - No introducir dependencias innecesarias sin justificación funcional.
 - Cuidar que cualquier mejora preserve compatibilidad con la ejecución por consola y pruebas existentes.
 - Documentar claramente cualquier cambio en configuración, comportamiento o límites del agente.
+- Mantener manejo explícito de errores de herramientas externas (por ejemplo, respuestas sin resultados o fallos de API).
 
 ---
 
@@ -88,3 +93,4 @@ El trabajo se considera terminado cuando:
 - Se explican propósito, funcionamiento general, límites y próximos pasos sin usar código.
 - La información está alineada con la estructura real del repositorio, documentación y pruebas actuales.
 - Queda claro cómo evaluar calidad mínima en cada cambio futuro (ejecución correcta, pruebas, consistencia y documentación).
+- Queda explícita la capacidad de estimación de vuelos con presupuesto y sus requisitos de configuración.

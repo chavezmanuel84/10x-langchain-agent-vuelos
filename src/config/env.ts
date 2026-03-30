@@ -10,6 +10,12 @@ const envSchema = z.object({
   OPENROUTER_TEMPERATURE: z.coerce.number().default(0),
   OPENROUTER_HTTP_REFERER: z.string().url().optional(),
   OPENROUTER_APP_TITLE: z.string().min(1).optional(),
+  SERPAPI_API_KEY: z.string().min(1, 'SERPAPI_API_KEY is required'),
+  DEFAULT_ORIGIN_IATA: z
+    .string()
+    .min(3, 'DEFAULT_ORIGIN_IATA must be a 3-letter IATA code')
+    .max(3, 'DEFAULT_ORIGIN_IATA must be a 3-letter IATA code')
+    .transform((value) => value.toUpperCase()),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
